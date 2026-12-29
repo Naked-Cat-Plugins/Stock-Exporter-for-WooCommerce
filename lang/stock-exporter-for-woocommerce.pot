@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-29T12:51:13+00:00\n"
+"POT-Creation-Date: 2026-12-29T13:28:42+00:00\n"
 "Project-Id-Version: Stock Exporter for WooCommerce 2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/stock-exporter-for-woocommerce\n"
 "X-Domain: stock-exporter-for-woocommerce\n"
@@ -83,8 +83,8 @@ msgid "Price excl. tax"
 msgstr ""
 
 #: includes/class-wc-stock-reporter.php:169
-#: includes/class-wc-stock-reporter.php:676
-#: includes/class-wc-stock-reporter.php:710
+#: includes/class-wc-stock-reporter.php:684
+#: includes/class-wc-stock-reporter.php:718
 msgctxt "admin page title"
 msgid "Stock Exporter for WooCommerce"
 msgstr ""
@@ -95,79 +95,79 @@ msgid "Stock Exporter"
 msgstr ""
 
 #. translators: %d: number of products in the report
-#: includes/class-wc-stock-reporter.php:642
+#: includes/class-wc-stock-reporter.php:650
 #, php-format
 msgid "%d product"
 msgid_plural "%d products"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-wc-stock-reporter.php:700
+#: includes/class-wc-stock-reporter.php:708
 msgid "All products"
 msgstr ""
 
-#: includes/class-wc-stock-reporter.php:701
+#: includes/class-wc-stock-reporter.php:709
 msgid "Products with managed stock"
 msgstr ""
 
-#: includes/class-wc-stock-reporter.php:704
+#: includes/class-wc-stock-reporter.php:712
 msgid "CSV file"
 msgstr ""
 
-#: includes/class-wc-stock-reporter.php:705
+#: includes/class-wc-stock-reporter.php:713
 msgid "HTML table on screen"
 msgstr ""
 
-#: includes/class-wc-stock-reporter.php:706
+#: includes/class-wc-stock-reporter.php:714
 msgid "HTML table on new window"
 msgstr ""
 
-#: includes/class-wc-stock-reporter.php:711
+#: includes/class-wc-stock-reporter.php:719
 msgid "Click the button below to generate a WooCommerce stock report."
 msgstr ""
 
-#: includes/class-wc-stock-reporter.php:713
+#: includes/class-wc-stock-reporter.php:721
 msgid "WPML users: You can export the report on a different language by changing it on this page top bar."
 msgstr ""
 
-#: includes/class-wc-stock-reporter.php:719
+#: includes/class-wc-stock-reporter.php:727
 msgid "Products to return"
 msgstr ""
 
-#: includes/class-wc-stock-reporter.php:729
+#: includes/class-wc-stock-reporter.php:737
 msgid "Exclude products"
 msgstr ""
 
-#: includes/class-wc-stock-reporter.php:731
+#: includes/class-wc-stock-reporter.php:739
 msgid "By stock"
 msgstr ""
 
-#: includes/class-wc-stock-reporter.php:740
+#: includes/class-wc-stock-reporter.php:748
 msgid "By meta key / value"
 msgstr ""
 
-#: includes/class-wc-stock-reporter.php:742
+#: includes/class-wc-stock-reporter.php:750
 msgid "meta key"
 msgstr ""
 
-#: includes/class-wc-stock-reporter.php:744
+#: includes/class-wc-stock-reporter.php:752
 msgid "meta value"
 msgstr ""
 
-#: includes/class-wc-stock-reporter.php:748
+#: includes/class-wc-stock-reporter.php:756
 msgid "Fields"
 msgstr ""
 
-#: includes/class-wc-stock-reporter.php:766
+#: includes/class-wc-stock-reporter.php:774
 msgid "Output"
 msgstr ""
 
-#: includes/class-wc-stock-reporter.php:778
+#: includes/class-wc-stock-reporter.php:786
 msgid "Export WooCommerce Stock"
 msgstr ""
 
 #. translators: %s: link to Naked Cat Plugins.
-#: includes/class-wc-stock-reporter.php:784
+#: includes/class-wc-stock-reporter.php:792
 #, php-format
 msgid "Get to know our other WooCommerce plugins at %s."
 msgstr ""
