@@ -1,0 +1,37 @@
+# Operative system files
+*.DS_Store
+__MACOSX
+
+# Tooling files
+.git/*
+.git
+.github/*
+.github
+.wordpress-org/*
+.wordpress-org
+.svn/*
+.svn
+.claude/*
+.claude
+.distignore
+.gitignore
+.phpcs.xml.dist
+phpunit.xml.dist
+playwright.config.js
+tests/*
+tests
+specs/*
+specs
+.phpunit.cache/*
+.phpunit.cache
+test-results/*
+test-results
+AUDIT*.md
+
+# Local translation files (translations come from WordPress.org)
+lang/*.po
+lang/*.mo
+package.json
+package-lock.json
+node_modules/*
+node_modules

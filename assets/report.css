@@ -1,0 +1,23 @@
+body.wse-report {
+	font-family: sans-serif;
+}
+
+#stock-export-table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+#stock-export-table th,
+#stock-export-table td {
+	padding: 5px;
+	border: 1px solid #ccc;
+}
+
+#stock-export-table .column-value-image img {
+	max-width: 100px;
+	max-height: 100px;
+}
+
+#stock-export-table .column-value-stock {
+	text-align: right;
+}

@@ -1,0 +1,39 @@
+<?php
+/**
+ * Redirect after activation and the requirements notice.
+ *
+ * @package StockExporterForWooCommerce
+ */
+
+class ActivationTest extends NakedCat_Tests_TestCase {
+
+	public function test_activation_redirects_to_the_plugin_page_once() {
+		$this->as_user( $this->make_user( 'administrator' ) );
+		set_transient( 'wse_activation_redirect_' . get_current_user_id(), true, 30 );
+		$this->add_test_filter(
+			'wp_redirect',
+			function ( $url ) {
+				throw new RuntimeException( $url ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
+			}
+		);
+		try {
+			wse_activation_redirect();
+			$this->fail( 'No redirect.' );
+		} catch ( RuntimeException $e ) {
+			$this->assertStringContainsString( 'page=woocommerce_stock_exporter', $e->getMessage() );
+		}
+		wse_activation_redirect(); // The second time nothing happens.
+	}
+
+	public function test_requirements_notice_is_for_people_who_manage_plugins() {
+		$this->as_user( $this->make_user( 'customer' ) );
+		ob_start();
+		wse_requirements_notice();
+		$this->assertSame( '', ob_get_clean() );
+
+		$this->as_user( $this->make_user( 'administrator' ) );
+		ob_start();
+		wse_requirements_notice();
+		$this->assertStringContainsString( WSE_WC_MINIMUM, ob_get_clean() );
+	}
+}
