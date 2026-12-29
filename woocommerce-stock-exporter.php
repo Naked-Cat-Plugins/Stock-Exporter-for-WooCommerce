@@ -2,7 +2,7 @@
 /**
  * Plugin Name:          Stock Exporter for WooCommerce
  * Description:          Simple stock report CSV exporter for WooCommerce
- * Version:              1.5
+ * Version:              2.0
  * Author:               Naked Cat Plugins (by Webdados)
  * Author URI:           https://nakedcatplugins.com
  * Text Domain:          stock-exporter-for-woocommerce

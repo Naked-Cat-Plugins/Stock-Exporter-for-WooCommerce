@@ -4,7 +4,7 @@ Tags: woocommerce, stock, inventory, csv, export
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5
+Stable tag: 2.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -103,7 +103,10 @@ You can report any security bugs found in the source code of this plugin through
 
 == Changelog ==
 
-= TBA =
+= 2.0 - 2026-12-29 =
+
+Most of the plugin was rewritten: more reliable reports, large catalogs supported, and new columns. Please check any spreadsheet or process that reads the file, as the report can list different lines than before.
+
 * [NEW] Optional columns with the price including and excluding tax, calculated by WooCommerce for the shop’s address, on shops with taxes enabled
 * [NEW] Products without stock management now show “In stock”, “Out of stock”, or “On backorder” in the Stock column, instead of “not managed”
 * [TWEAK] A new “Export stock” link on the Plugins screen, and a link to our other plugins on the export page

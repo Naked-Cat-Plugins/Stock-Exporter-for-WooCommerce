@@ -23,7 +23,7 @@ class WC_Stock_Reporter {
 	 *
 	 * @var string
 	 */
-	public $version = '1.5';
+	public $version = '2.0';
 
 	/**
 	 * Separator between values that share a cell.
