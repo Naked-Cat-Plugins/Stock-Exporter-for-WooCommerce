@@ -168,4 +168,55 @@ class ReportTest extends NakedCat_Tests_TestCase {
 		$this->add_test_filter( 'wse_include_base_product', '__return_true' );
 		$this->assertCount( 2, $this->rows( array(), array() ) );
 	}
+
+	public function test_variations_of_variable_subscriptions_are_listed() {
+		if ( ! class_exists( 'WC_Product_Variable_Subscription' ) ) {
+			$this->markTestSkipped( 'WooCommerce Subscriptions is not active.' );
+		}
+		$ids = $this->variable( 'subscription', array( 'S' => 1 ) );
+		$this->add_test_filter(
+			'woocommerce_product_class',
+			function ( $class_name ) {
+				return 'WC_Product_Variable' === $class_name ? 'WC_Product_Variable_Subscription' : $class_name;
+			}
+		);
+		$this->assertSame( array_values( $ids ), $this->ids( array( 'products' => 'managed' ) ) );
+	}
+
+	public function test_meta_exclusion_ignores_case_and_accents() {
+		$product = $this->simple( 'accent' );
+		$product->update_meta_data( 'zzwse_flag', 'NÃO' );
+		$product->save();
+		$this->assertSame(
+			array(),
+			$this->ids(
+				array(
+					'exclude_meta_key'   => 'zzwse_flag',
+					'exclude_meta_value' => 'não',
+				)
+			)
+		);
+	}
+
+	public function test_header_filter_runs_before_the_line_filter() {
+		$this->simple( 'order' );
+		$calls = array();
+		foreach ( array( 'wse_output_header', 'wse_output_line' ) as $hook ) {
+			$this->add_test_filter(
+				$hook,
+				function ( $value ) use ( $hook, &$calls ) {
+					$calls[] = $hook;
+					return $value;
+				}
+			);
+		}
+		$this->rows();
+		$this->assertSame( 'wse_output_header', $calls[0] );
+	}
+
+	public function test_custom_fields_with_internal_keys_read_through_woocommerce() {
+		$this->simple( 'weight', array( 'weight' => '2' ) );
+		$rows = $this->rows( array( 'fields_custom' => '_weight' ), array( 'custom_fields' ) );
+		$this->assertSame( '2', (string) $rows[0][1] );
+	}
 }

@@ -80,16 +80,17 @@ You can report any security bugs found in the source code of this plugin through
 == Changelog ==
 
 = TBA =
-* [TWEAK] The plugin page opens after activation
-* [TWEAK] A notice now tells you when WooCommerce is too old for the plugin
-* [FIX] Large shops no longer run out of memory while creating the report
-* [FIX] Out-of-stock variations are now included in the report when your shop hides out-of-stock products
-* [FIX] Product names or other values with quotes no longer shift the columns of the CSV file
-* [FIX] “Exclude by meta key” now also applies to variations
-* [FIX] Variations of unpublished products are no longer listed
-* [FIX] Security hardening of the CSV file, the on-screen table and the export form
-* [FIX] Product names no longer show codes such as “&#8211;” in the CSV file
-* [FIX] Sorting and custom fields columns no longer produce errors
+* [TWEAK] The plugin page is now opened after activation
+* [TWEAK] A notice is now shown when WooCommerce is older than the plugin needs
+* [FIX] The report is now created on shops with large catalogs
+* [FIX] Out-of-stock variations, and variations without a price, are now listed
+* [FIX] Values with quotes now stay in their own column of the CSV file
+* [FIX] “Exclude by meta key” is now also applied to variations
+* [FIX] Only variations of published products are now listed
+* [FIX] Product data is now escaped in the CSV file and the on-screen table, and the export form is now validated
+* [FIX] Product names are now shown in plain text in the CSV file
+* [FIX] Sorting and custom field columns, including WooCommerce fields such as SKU or weight, now work without errors and warnings
+* [DEV] HTML added to the on-screen table by your own code is now limited to what is allowed in posts
 * [DEV] Requires PHP 7.4, WordPress 6.5, and WooCommerce 8.0
 * [DEV] Tested up to WordPress 7.3-alpha-66092 and WooCommerce 11.4.1
 

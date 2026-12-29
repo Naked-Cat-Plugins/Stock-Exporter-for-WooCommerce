@@ -56,4 +56,15 @@ class OutputTest extends NakedCat_Tests_TestCase {
 		$this->assertSame( '<5', $settings['woocoomerce_stock_export_exclude_meta_value'] );
 		$this->assertArrayNotHasKey( 'stock_export_nonce_field', $settings );
 	}
+
+	public function test_settings_saved_by_1_5_lose_their_slashes() {
+		$this->set_option(
+			'woocoomerce_stock_export',
+			array(
+				'woocoomerce_stock_export_exclude_meta_value' => "Men\\'s",
+				'stock_export_nonce_field'                    => 'abc',
+			)
+		);
+		$this->assertSame( "Men's", ( new WC_Stock_Reporter() )->get_settings()['woocoomerce_stock_export_exclude_meta_value'] );
+	}
 }

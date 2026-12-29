@@ -135,6 +135,9 @@ class WC_Stock_Reporter {
 	 */
 	public function get_settings() {
 		$saved = get_option( self::OPTION );
+		if ( is_array( $saved ) && isset( $saved['stock_export_nonce_field'] ) ) {
+			$saved = wp_unslash( $saved ); // Saved by 1.5 or older, as received, with slashes.
+		}
 		return $this->sanitize_settings( $saved ? $saved : array() );
 	}
 
@@ -240,6 +243,8 @@ class WC_Stock_Reporter {
 			}
 		}
 
+		$header = apply_filters( 'wse_output_header', $header ); // Before the lines, as in 1.5.
+
 		$product_ids = wc_get_products(
 			array(
 				'status'  => 'publish',
@@ -296,7 +301,7 @@ class WC_Stock_Reporter {
 
 		return array(
 			'columns'  => $columns,
-			'header'   => apply_filters( 'wse_output_header', $header ),
+			'header'   => $header,
 			'rows'     => $this->order_rows( $rows, $columns ),
 			'products' => $count,
 		);
@@ -352,11 +357,22 @@ class WC_Stock_Reporter {
 			return false;
 		}
 		foreach ( get_post_meta( $product->get_id(), $key, false ) as $meta ) {
-			if ( is_scalar( $meta ) && 0 === strcasecmp( (string) $meta, $value ) ) {
+			if ( is_scalar( $meta ) && $this->fold( (string) $meta ) === $this->fold( $value ) ) {
 				return true;
 			}
 		}
 		return false;
+	}
+
+	/**
+	 * Text without case or accents, for comparisons.
+	 *
+	 * @param string $text Text.
+	 * @return string
+	 */
+	private function fold( $text ) {
+		$text = remove_accents( $text );
+		return function_exists( 'mb_strtolower' ) ? mb_strtolower( $text, 'UTF-8' ) : strtolower( $text );
 	}
 
 	/**
@@ -440,7 +456,7 @@ class WC_Stock_Reporter {
 			case 'type':
 				return array( $variation ? 'variation' : $product->get_type() );
 			case 'product':
-				return array( $this->join_values( $product->get_name(), $variation ? $variation->get_name() : null ) );
+				return array( $this->join_values( $product->get_title(), $variation ? get_the_title( $variation->get_id() ) : null ) );
 			case 'product_cat':
 				$terms = get_the_terms( $product->get_id(), 'product_cat' );
 				$names = array();
@@ -455,7 +471,9 @@ class WC_Stock_Reporter {
 			case 'custom_fields':
 				$values = array();
 				foreach ( $custom as $key ) {
-					$value    = get_post_meta( $item->get_id(), $key, true );
+					// WooCommerce's own keys have getters, and reading them as meta logs a warning per line.
+					$getter   = '_' === substr( $key, 0, 1 ) ? 'get' . $key : '';
+					$value    = $getter && is_callable( array( $item, $getter ) ) ? $item->$getter() : $item->get_meta( $key );
 					$values[] = is_scalar( $value ) ? $value : wp_json_encode( $value );
 				}
 				return $values;
