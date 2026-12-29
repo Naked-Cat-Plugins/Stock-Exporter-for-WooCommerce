@@ -6,10 +6,10 @@
  * Author:               Naked Cat Plugins (by Webdados)
  * Author URI:           https://nakedcatplugins.com
  * Text Domain:          stock-exporter-for-woocommerce
- * Requires at least:    6.5
+ * Requires at least:    6.7
  * Tested up to:         7.2
  * Requires PHP:         7.4
- * WC requires at least: 8.0
+ * WC requires at least: 9.9
  * WC tested up to:      11.4
  * Requires Plugins:     woocommerce
  * License:              GPLv3
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 define( 'WSE_FILE', __FILE__ );
-define( 'WSE_WC_MINIMUM', '8.0' );
+define( 'WSE_WC_MINIMUM', '9.9' );
 
 /**
  * Whether the installed WooCommerce is recent enough.

@@ -1,7 +1,7 @@
 === Stock Exporter for WooCommerce ===
 Contributors: nakedcatplugins, webdados
 Tags: woocommerce, ecommerce, e-commerce, stock, webdados
-Requires at least: 6.5
+Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.5
@@ -91,7 +91,7 @@ You can report any security bugs found in the source code of this plugin through
 * [FIX] Product names are now shown in plain text in the CSV file
 * [FIX] Sorting and custom field columns, including WooCommerce fields such as SKU or weight, now work without errors and warnings
 * [DEV] HTML added to the on-screen table by your own code is now limited to what is allowed in posts
-* [DEV] Requires PHP 7.4, WordPress 6.5, and WooCommerce 8.0
+* [DEV] Requires PHP 7.4, WordPress 6.7, and WooCommerce 9.9
 * [DEV] Tested up to WordPress 7.3-alpha-66092 and WooCommerce 11.4.1
 
 = 1.5 - 2025-05-19 =
