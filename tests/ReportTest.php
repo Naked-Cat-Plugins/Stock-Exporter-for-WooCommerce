@@ -112,6 +112,49 @@ class ReportTest extends NakedCat_Tests_TestCase {
 		$this->assertSame( $expected, $actual );
 	}
 
+	/** ID => price incl. tax, price excl. tax, with a 23% rate at the shop's address. */
+	private function taxed_prices( $prices_include_tax ) {
+		$this->with_taxes();
+		$this->set_option( 'woocommerce_prices_include_tax', $prices_include_tax );
+		// A shop that gives no location to visitors without an address, as wp-admin is.
+		$this->set_option( 'woocommerce_tax_based_on', 'shipping' );
+		$this->set_option( 'woocommerce_default_customer_address', '' );
+		$this->add_test_filter( 'woocommerce_find_rates', fn() => array( 1 => array( 'rate' => 23.0, 'label' => 'VAT', 'shipping' => 'yes', 'compound' => 'no' ) ) );
+		$taxed = $this->simple( 'taxed', array( 'regular_price' => '10' ) );
+		$free  = $this->simple(
+			'untaxed',
+			array(
+				'regular_price' => '10',
+				'tax_status'    => 'none',
+			)
+		);
+		$none  = $this->simple( 'noprice', array( 'regular_price' => '' ) );
+		$rows  = array();
+		foreach ( $this->rows( array(), array( 'id', 'price_incl_tax', 'price_excl_tax' ) ) as $row ) {
+			$rows[ (int) $row[0] ] = array( $row[2], $row[3] );
+		}
+		return array( $rows[ $taxed->get_id() ], $rows[ $free->get_id() ], $rows[ $none->get_id() ] );
+	}
+
+	public function test_tax_is_added_at_the_shop_address_when_prices_are_entered_without_it() {
+		list( $taxed, $free, $none ) = $this->taxed_prices( 'no' );
+		$this->assertEquals( array( 12.3, 10 ), $taxed );
+		$this->assertEquals( array( 10, 10 ), $free );
+		$this->assertSame( array( '', '' ), $none );
+	}
+
+	public function test_tax_is_removed_when_prices_are_entered_with_it() {
+		list( $taxed ) = $this->taxed_prices( 'yes' );
+		$this->assertEquals( array( 10, 8.13 ), $taxed );
+	}
+
+	public function test_tax_columns_are_not_offered_without_taxes() {
+		$this->set_option( 'woocommerce_calc_taxes', 'no' );
+		$fields = $this->reporter()->get_fields();
+		$this->assertArrayNotHasKey( 'price_incl_tax', $fields );
+		$this->assertArrayNotHasKey( 'price_excl_tax', $fields );
+	}
+
 	public function test_meta_exclusion_applies_to_variations() {
 		$ids = $this->variable( 'shirt', array( 'S' => 1, 'M' => 5 ) );
 		foreach ( array( 'all', 'managed' ) as $products ) {

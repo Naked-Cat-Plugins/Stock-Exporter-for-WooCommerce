@@ -63,7 +63,7 @@ class WC_Stock_Reporter {
 	 * @return array value => array( label, type ).
 	 */
 	public function get_fields() {
-		return array(
+		$fields = array(
 			'id'            => array( __( 'ID', 'stock-exporter-for-woocommerce' ), 'optional' ),
 			'sku'           => array( __( 'SKU', 'stock-exporter-for-woocommerce' ), 'optional' ),
 			'image'         => array( __( 'Image', 'stock-exporter-for-woocommerce' ), 'optional' ),
@@ -75,6 +75,15 @@ class WC_Stock_Reporter {
 			'custom_fields' => array( __( 'Custom fields (comma separated)', 'stock-exporter-for-woocommerce' ), 'custom_fields' ),
 			'stock'         => array( __( 'Stock', 'stock-exporter-for-woocommerce' ), 'fixed' ),
 		);
+		if ( wc_tax_enabled() ) {
+			$taxed  = array(
+				'price_incl_tax' => array( __( 'Price incl. tax', 'stock-exporter-for-woocommerce' ), 'optional' ),
+				'price_excl_tax' => array( __( 'Price excl. tax', 'stock-exporter-for-woocommerce' ), 'optional' ),
+			);
+			$after  = array_search( 'price', array_keys( $fields ), true ) + 1;
+			$fields = array_slice( $fields, 0, $after, true ) + $taxed + array_slice( $fields, $after, null, true );
+		}
+		return $fields;
 	}
 
 	/**
@@ -255,6 +264,8 @@ class WC_Stock_Reporter {
 			)
 		);
 
+		add_filter( 'woocommerce_get_tax_location', array( $this, 'shop_tax_location' ), 99 );
+
 		$rows    = array();
 		$parents = array(); // IDs of variable products with listed variations.
 		$include = apply_filters( 'wse_include_base_product', false );
@@ -299,11 +310,27 @@ class WC_Stock_Reporter {
 			}
 		}
 
+		remove_filter( 'woocommerce_get_tax_location', array( $this, 'shop_tax_location' ), 99 );
+
 		return array(
 			'columns'  => $columns,
 			'header'   => $header,
 			'rows'     => $this->order_rows( $rows, $columns ),
 			'products' => $count,
+		);
+	}
+
+	/**
+	 * The shop's own address, so the prices with tax do not depend on who creates the report.
+	 *
+	 * @return array Country, state, postcode and city.
+	 */
+	public function shop_tax_location() {
+		return array(
+			WC()->countries->get_base_country(),
+			WC()->countries->get_base_state(),
+			WC()->countries->get_base_postcode(),
+			WC()->countries->get_base_city(),
 		);
 	}
 
@@ -468,6 +495,13 @@ class WC_Stock_Reporter {
 				return array( $item->get_regular_price() );
 			case 'price':
 				return array( $item->get_price() );
+			case 'price_incl_tax':
+			case 'price_excl_tax':
+				if ( '' === (string) $item->get_price() ) {
+					return array( '' );
+				}
+				$price = 'price_incl_tax' === $field ? wc_get_price_including_tax( $item ) : wc_get_price_excluding_tax( $item );
+				return array( wc_format_decimal( $price, wc_get_price_decimals() ) );
 			case 'custom_fields':
 				$values = array();
 				foreach ( $custom as $key ) {

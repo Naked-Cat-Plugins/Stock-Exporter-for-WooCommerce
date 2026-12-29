@@ -18,7 +18,7 @@ Get a report of the current stock of your WooCommerce products, including each v
 
 * Export to a CSV file, or show the report as a table on the plugin page or in a new window;
 * List all products, or only the ones with managed stock;
-* Choose the columns: ID, SKU, image, product type, categories, regular price, price, and any custom field;
+* Choose the columns: ID, SKU, image, product type, categories, regular price, price, price including and excluding tax, and any custom field;
 * Leave products out by stock quantity or by a custom field value;
 * Your choices are remembered for the next report;
 * Works with large catalogs;
@@ -93,6 +93,7 @@ You can report any security bugs found in the source code of this plugin through
 == Changelog ==
 
 = TBA =
+* [NEW] Optional columns with the price including and excluding tax, calculated by WooCommerce for the shop’s address, on shops with taxes enabled
 * [NEW] Products without stock management now show “In stock”, “Out of stock”, or “On backorder” in the Stock column, instead of “not managed”
 * [TWEAK] The plugin page is now opened after activation
 * [TWEAK] A notice is now shown when WooCommerce is older than the plugin needs
