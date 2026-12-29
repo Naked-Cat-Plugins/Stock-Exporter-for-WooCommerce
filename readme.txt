@@ -1,6 +1,6 @@
 === Stock Exporter for WooCommerce ===
 Contributors: nakedcatplugins, webdados
-Tags: woocommerce, ecommerce, e-commerce, stock, webdados
+Tags: woocommerce, stock, inventory, csv, export
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -8,50 +8,63 @@ Stable tag: 1.5
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Export a simple CSV file report with the current WooCommerce products stock.
+Export your current WooCommerce product stock to a CSV file, or see it as a table, with the columns and filters you choose.
 
 == Description ==
 
-This plugin allows you to export a simple report, in a CSV file, with all the products, or only the ones where stock is managed, and its current stock on WooCommerce.
-The file is UTF-16, comma-separated and the values are enclosed in double quotes.
+Get a report of the current stock of your WooCommerce products, including each variation, as a CSV file or as a table on screen. Useful for stock counts, for sharing stock levels with suppliers, or for checking what needs to be reordered.
 
 = Features: =
 
-* Generates a simple CSV file report with the current WooCommerce products stock;
-* It’s also possible to see the report as a HTML table directly on the plugin’s admin page;
-* Exclude products from the report by stock (=, !=, >= or <= a value) or by a meta key and value;
-* Developer filters: `wse_output_header` and `wse_output_line` to change the report columns and lines, `wse_include_base_product` to also list the parent of each variation, and `wse_sort_field` to change the sort order;
-* WPML compatible;
+* Export to a CSV file, or show the report as a table on the plugin page or in a new window;
+* List all products, or only the ones with managed stock;
+* Choose the columns: ID, SKU, image, product type, categories, regular price, price, and any custom field;
+* Leave products out by stock quantity or by a custom field value;
+* Your choices are remembered for the next report;
+* Works with large catalogs;
+* WPML compatible.
+
+The CSV file is UTF-16, comma-separated, with the values enclosed in double quotes.
 
 = Other (premium) plugins =
 
 Already know our other WooCommerce (premium) plugins?
 
-* [EU Guarantee Notice and GARAN Label for WordPress and WooCommerce](https://nakedcatplugins.com/product/eu-guarantee-notice-and-garan-label-for-wordpress-and-woocommerce/) - Show the mandatory EU guarantee notice and the EU GARAN label with the official European Commission artwork, and let Proof of Notice check every day that the notice is still on your site
-* [Advanced Coupon Restrictions for WooCommerce](https://nakedcatplugins.com/product/advanced-coupon-restrictions-for-woocommerce/) - Create coupons for any Product Taxonomy, User details, Subscription order type, and Order destination.
-* [Simple Checkout Fields Manager for WooCommerce](https://nakedcatplugins.com/product/simple-custom-fields-for-woocommerce-blocks-checkout/) - Add custom fields and manage (rename, reorder, remove, make required or optional) core fields on the WooCommerce block-based and classic checkouts
-* [Simple WooCommerce Order Approval](https://nakedcatplugins.com/product/simple-woocommerce-order-approval/) - The hassle-free solution for WooCommerce order approval before payment
-* [Shop as Client for WooCommerce](https://nakedcatplugins.com/product/shop-as-client-for-woocommerce-pro-add-on/) - Quickly create orders on behalf of your customers
-* [Taxonomy/Term and Role based Discounts for WooCommerce](https://nakedcatplugins.com/product/taxonomy-term-and-role-based-discounts-for-woocommerce-pro-add-on/) - Easily create bulk discount rules for products based on any taxonomy terms (built-in or custom)
-* [DPD / Geopost Pickup and Lockers network for WooCommerce](https://nakedcatplugins.com/product/dpd-seur-geopost-pickup-and-lockers-network-for-woocommerce/) - Deliver your WooCommerce orders on the DPD, Chronopost, BRT, SEUR and PostNord Pickup network of Parcelshops and Lockers in 25 European countries
-* [Auto Cancel WooCommerce On-hold Orders](https://nakedcatplugins.com/product/auto-cancel-woocommerce-on-hold-orders/) - Automatically cancel WooCommerce “On-hold” orders after a determined period of time.
+* [VAT Number and EU VIES Validation for WooCommerce](https://nakedcatplugins.com/product/vat-number-and-eu-vies-validation-for-woocommerce/?utm_source=wordpress.org&utm_medium=link&utm_campaign=stockexporter_woocommerce_plugin) - Collect and validate VAT identification numbers for the whole European Union, confirm them against VIES and remove VAT on qualifying intra-EU B2B orders
+* [EU Guarantee Notice and GARAN Label for WordPress and WooCommerce](https://nakedcatplugins.com/product/eu-guarantee-notice-and-garan-label-for-wordpress-and-woocommerce/?utm_source=wordpress.org&utm_medium=link&utm_campaign=stockexporter_woocommerce_plugin) - Show the mandatory EU guarantee notice and the EU GARAN label with the official European Commission artwork, and let Proof of Notice check every day that the notice is still on your site
+* [Simple Checkout Fields Manager for WooCommerce](https://nakedcatplugins.com/product/simple-custom-fields-for-woocommerce-blocks-checkout/?utm_source=wordpress.org&utm_medium=link&utm_campaign=stockexporter_woocommerce_plugin) - Add custom fields and manage (rename, reorder, remove, make required or optional) core fields on the WooCommerce block-based and classic checkouts
+* [Simple WooCommerce Order Approval](https://nakedcatplugins.com/product/simple-woocommerce-order-approval/?utm_source=wordpress.org&utm_medium=link&utm_campaign=stockexporter_woocommerce_plugin) - The hassle-free solution for WooCommerce order approval before payment
+* [Shop as Customer for WooCommerce](https://nakedcatplugins.com/product/shop-as-client-for-woocommerce-pro-add-on/?utm_source=wordpress.org&utm_medium=link&utm_campaign=stockexporter_woocommerce_plugin) - Quickly create orders on behalf of your customers
+* [Taxonomy/Term and Role based Discounts for WooCommerce](https://nakedcatplugins.com/product/taxonomy-term-and-role-based-discounts-for-woocommerce-pro-add-on/?utm_source=wordpress.org&utm_medium=link&utm_campaign=stockexporter_woocommerce_plugin) - Easily create bulk discount rules for products based on any taxonomy terms (built-in or custom)
+* [DPD / Geopost Pickup and Lockers network for WooCommerce](https://nakedcatplugins.com/product/dpd-seur-geopost-pickup-and-lockers-network-for-woocommerce/?utm_source=wordpress.org&utm_medium=link&utm_campaign=stockexporter_woocommerce_plugin) - Deliver your WooCommerce orders on the DPD, Chronopost, BRT, SEUR and PostNord Pickup network of Parcelshops and Lockers in 25 European countries
+* [Advanced Coupon Restrictions for WooCommerce](https://nakedcatplugins.com/product/advanced-coupon-restrictions-for-woocommerce/?utm_source=wordpress.org&utm_medium=link&utm_campaign=stockexporter_woocommerce_plugin) - Create coupons for any Product Taxonomy, User details, Subscription order type, and Order destination.
+* [Auto Cancel WooCommerce On-hold Orders](https://nakedcatplugins.com/product/auto-cancel-woocommerce-on-hold-orders/?utm_source=wordpress.org&utm_medium=link&utm_campaign=stockexporter_woocommerce_plugin) - Automatically cancel WooCommerce “On-hold” orders after a determined period of time.
 
 == Installation ==
 
-* Use the included automatic install feature on your WordPress admin panel and search for “WooCommerce Stock Exporter”.
+* Use the included automatic install feature on your WordPress admin panel and search for “Stock Exporter for WooCommerce”.
 * Go to Products > Stock Exporter and click on “Export WooCommerce Stock” to generate the report.
+
+== Screenshots ==
+
+1. Choose the products, the columns, and the output of the report
+2. The stock report as a table
 
 == Frequently Asked Questions ==
 
-= When using the "HTML table on new window" output option how can I format the table? =
+= When using the “HTML table on new window” output option how can I format the table? =
 
 Use the `wse_screen_new_header` action, with a priority higher than 10, to add your own CSS. Example here: https://gist.github.com/webdados/574704ecf877a18a8923af78e61f821b
 
 You can also add any HTML using the `wse_screen_new_header` and `wse_screen_new_footer` filters. We are using priority 10 to add the HTML file structure, so you should use a value higher than 10 for the header and lower than 10 for the footer.
 
-= Can this plugin also...? =
+= Which products are in the report? =
 
-Nope! A WooCommerce stock report as a CSV file or HTML table. That’s it.
+Published products and their published variations. You can limit the report to products with managed stock, and leave products out by stock quantity or by a custom field value.
+
+= Can developers change the report? =
+
+Yes. Use the `wse_output_header` and `wse_output_line` filters to change the columns and lines, `wse_include_base_product` to also list the parent of each variation, and `wse_sort_field` to change the sort order.
 
 = Is this plugin compatible with WooCommerce High-Performance Order Storage? =
 
