@@ -25,6 +25,15 @@ class ActivationTest extends NakedCat_Tests_TestCase {
 		wse_activation_redirect(); // The second time nothing happens.
 	}
 
+	public function test_plugins_screen_links_to_the_export_page() {
+		$this->as_user( $this->make_user( 'administrator' ) );
+		$links = apply_filters( 'plugin_action_links_' . plugin_basename( WSE_FILE ), array() );
+		$this->assertStringContainsString( 'page=woocommerce_stock_exporter', implode( '', $links ) );
+
+		$this->as_user( $this->make_user( 'customer' ) );
+		$this->assertStringNotContainsString( 'page=woocommerce_stock_exporter', implode( '', apply_filters( 'plugin_action_links_' . plugin_basename( WSE_FILE ), array() ) ) );
+	}
+
 	public function test_requirements_notice_is_for_people_who_manage_plugins() {
 		$this->as_user( $this->make_user( 'customer' ) );
 		ob_start();

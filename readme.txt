@@ -106,6 +106,7 @@ You can report any security bugs found in the source code of this plugin through
 = TBA =
 * [NEW] Optional columns with the price including and excluding tax, calculated by WooCommerce for the shop’s address, on shops with taxes enabled
 * [NEW] Products without stock management now show “In stock”, “Out of stock”, or “On backorder” in the Stock column, instead of “not managed”
+* [TWEAK] A new “Export stock” link on the Plugins screen, and a link to our other plugins on the export page
 * [TWEAK] The plugin page is now opened after activation
 * [TWEAK] A notice is now shown when WooCommerce is older than the plugin needs
 * [FIX] The report is now created on shops with large catalogs

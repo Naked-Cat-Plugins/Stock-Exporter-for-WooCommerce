@@ -725,6 +725,15 @@ class WC_Stock_Reporter {
 				<?php wp_nonce_field( 'stock_export_nonce', 'stock_export_nonce_field' ); ?>
 				<?php submit_button( __( 'Export WooCommerce Stock', 'stock-exporter-for-woocommerce' ), 'primary', 'woocoomerce_stock_export_button' ); ?>
 			</form>
+			<p class="description">
+				<?php
+				printf(
+					/* translators: %s: link to Naked Cat Plugins. */
+					esc_html__( 'Get to know our other WooCommerce plugins at %s.', 'stock-exporter-for-woocommerce' ),
+					'<a href="' . esc_url( 'https://nakedcatplugins.com/shop/?utm_source=stockexporter_plugin&utm_medium=link&utm_campaign=stockexporter_woocommerce_plugin' ) . '" target="_blank" rel="noopener">Naked Cat Plugins</a>'
+				);
+				?>
+			</p>
 			<?php if ( $this->report ) : ?>
 				<hr/>
 				<?php $this->render_table( $this->report ); ?>

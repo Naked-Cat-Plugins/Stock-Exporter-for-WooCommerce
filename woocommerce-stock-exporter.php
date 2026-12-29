@@ -98,6 +98,27 @@ function wse_activation_redirect() {
 add_action( 'admin_init', 'wse_activation_redirect' );
 
 /**
+ * Link to the export screen on the plugins screen.
+ *
+ * @param array $links Action links.
+ * @return array
+ */
+function wse_action_links( $links ) {
+	if ( wse_requirements_met() && current_user_can( 'view_woocommerce_reports' ) ) {
+		array_unshift(
+			$links,
+			sprintf(
+				'<a href="%s">%s</a>',
+				esc_url( admin_url( 'edit.php?post_type=product&page=woocommerce_stock_exporter' ) ),
+				esc_html__( 'Export stock', 'stock-exporter-for-woocommerce' )
+			)
+		);
+	}
+	return $links;
+}
+add_filter( 'plugin_action_links_' . plugin_basename( WSE_FILE ), 'wse_action_links' );
+
+/**
  * Declare compatibility with HPOS and the Cart and Checkout blocks.
  */
 function wse_declare_compatibility() {
