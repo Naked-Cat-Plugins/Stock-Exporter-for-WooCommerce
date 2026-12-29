@@ -544,11 +544,19 @@ class WC_Stock_Reporter {
 			'_wc_review_count'       => 'get_review_count',
 			'total_sales'            => 'get_total_sales',
 		);
-		$getter  = isset( $getters[ $key ] ) ? $getters[ $key ] : ( '_' === substr( $key, 0, 1 ) ? 'get' . $key : '' );
-		// Only getters that need no arguments.
-		$usable = $getter && is_callable( array( $item, $getter ) )
-			&& 0 === ( new ReflectionMethod( $item, $getter ) )->getNumberOfRequiredParameters();
-		$value  = $usable ? $item->$getter() : $item->get_meta( $key );
+		if ( '_variation_description' === $key ) {
+			// Its old getter is deprecated, and only variations have it.
+			$value = $item->is_type( 'variation' ) ? $item->get_description() : '';
+		} else {
+			// Besides the list above, only the getters of the product's own data: other methods may be deprecated or need arguments.
+			$getter = '';
+			if ( isset( $getters[ $key ] ) ) {
+				$getter = $getters[ $key ];
+			} elseif ( '_' === substr( $key, 0, 1 ) && in_array( substr( $key, 1 ), $item->get_data_keys(), true ) ) {
+				$getter = 'get' . $key;
+			}
+			$value = $getter && method_exists( $item, $getter ) ? $item->$getter() : $item->get_meta( $key );
+		}
 		if ( is_bool( $value ) ) {
 			return $value ? 'yes' : 'no';
 		}

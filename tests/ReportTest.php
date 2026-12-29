@@ -194,6 +194,40 @@ class ReportTest extends NakedCat_Tests_TestCase {
 		$this->assertSame( array( '3', 'yes', 'yes', '2026-01-02', '0', 'no' ), array_map( 'strval', $values ) );
 	}
 
+	public function test_a_product_class_answering_any_method_does_not_break_the_report() {
+		$product = new class() extends WC_Product_Simple {
+			public function __call( $name, $arguments ) {
+				return 'magic';
+			}
+		};
+		$method  = new ReflectionMethod( WC_Stock_Reporter::class, 'get_custom_value' );
+		if ( PHP_VERSION_ID < 80100 ) {
+			$method->setAccessible( true );
+		}
+		$this->assertSame( '', $method->invoke( $this->reporter(), $product, '_anything' ) );
+	}
+
+	public function test_variation_description_is_read_without_deprecation_notices() {
+		$ids       = $this->variable( 'described', array( 'S' => 1 ) );
+		$variation = wc_get_product( $ids['S'] );
+		$variation->set_description( 'Small one' );
+		$variation->save();
+		$this->simple( 'plain' );
+		$notices = 0;
+		foreach ( array( 'deprecated_function_run', 'doing_it_wrong_run' ) as $hook ) {
+			$this->add_test_filter(
+				$hook,
+				function () use ( &$notices ) {
+					++$notices;
+				}
+			);
+		}
+		$values = array_column( $this->rows( array( 'fields_custom' => '_variation_description' ), array( 'id', 'custom_fields' ) ), 2, 0 );
+		$this->assertSame( 'Small one', $values[ $ids['S'] ] );
+		$this->assertContains( '', $values );
+		$this->assertSame( 0, $notices );
+	}
+
 	public function test_the_report_is_not_cut_short_by_the_time_limit() {
 		$limit = ini_get( 'max_execution_time' );
 		$this->on_teardown( fn() => set_time_limit( (int) $limit ) );
