@@ -93,6 +93,7 @@ You can report any security bugs found in the source code of this plugin through
 == Changelog ==
 
 = TBA =
+* [NEW] Products without stock management now show “In stock”, “Out of stock”, or “On backorder” in the Stock column, instead of “not managed”
 * [TWEAK] The plugin page is now opened after activation
 * [TWEAK] A notice is now shown when WooCommerce is older than the plugin needs
 * [FIX] The report is now created on shops with large catalogs

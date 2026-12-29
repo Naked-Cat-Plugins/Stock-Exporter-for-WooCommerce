@@ -86,6 +86,32 @@ class ReportTest extends NakedCat_Tests_TestCase {
 		$this->assertEqualsCanonicalizing( array_values( $ids ), $this->ids() );
 	}
 
+	public function test_stock_status_is_shown_without_stock_management() {
+		$labels = array(
+			'instock'     => 'In stock',
+			'outofstock'  => 'Out of stock',
+			'onbackorder' => 'On backorder',
+		);
+		$this->add_test_filter( 'locale', fn() => 'en_US' );
+		switch_to_locale( 'en_US' );
+		$this->on_teardown( 'restore_previous_locale' );
+		$expected = array();
+		foreach ( $labels as $status => $label ) {
+			$product                        = $this->simple(
+				$status,
+				array(
+					'manage_stock' => false,
+					'stock_status' => $status,
+				)
+			);
+			$expected[ $product->get_id() ] = $label;
+		}
+		$actual = array_column( $this->rows( array(), array( 'id' ) ), 2, 0 );
+		ksort( $expected );
+		ksort( $actual );
+		$this->assertSame( $expected, $actual );
+	}
+
 	public function test_meta_exclusion_applies_to_variations() {
 		$ids = $this->variable( 'shirt', array( 'S' => 1, 'M' => 5 ) );
 		foreach ( array( 'all', 'managed' ) as $products ) {

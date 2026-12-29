@@ -478,7 +478,13 @@ class WC_Stock_Reporter {
 				}
 				return $values;
 			case 'stock':
-				return array( $item->managing_stock() ? $item->get_stock_quantity() : __( 'not managed', 'stock-exporter-for-woocommerce' ) );
+				if ( $item->managing_stock() ) {
+					return array( $item->get_stock_quantity() );
+				}
+				// WooCommerce's own labels, so they match the rest of the admin.
+				$statuses = wc_get_product_stock_status_options();
+				$status   = $item->get_stock_status();
+				return array( isset( $statuses[ $status ] ) ? $statuses[ $status ] : $status );
 		}
 		return array( '' );
 	}
