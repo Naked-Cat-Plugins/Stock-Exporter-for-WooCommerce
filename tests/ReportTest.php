@@ -155,6 +155,53 @@ class ReportTest extends NakedCat_Tests_TestCase {
 		$this->assertArrayNotHasKey( 'price_excl_tax', $fields );
 	}
 
+	public function test_names_are_sorted_ignoring_case_and_accents() {
+		foreach ( array( 'Zebra', 'Água', 'banana', 'Item 10', 'Item 2' ) as $name ) {
+			$this->simple( $name );
+		}
+		$names = array_map(
+			function ( $row ) {
+				return str_replace( self::MARK . ' ', '', $row[1] );
+			},
+			$this->rows( array(), array( 'id' ) )
+		);
+		$this->assertSame( array( 'Água', 'banana', 'Item 2', 'Item 10', 'Zebra' ), $names );
+	}
+
+	/** Values of the custom field columns for one product. */
+	private function custom_values( $keys, $props = array() ) {
+		$product = $this->simple( 'custom', $props );
+		$rows    = $this->rows(
+			array( 'fields_custom' => $keys ),
+			array( 'id', 'custom_fields' )
+		);
+		$this->assertSame( $product->get_id(), (int) $rows[0][0] );
+		return array_slice( $rows[0], 2, -1 );
+	}
+
+	public function test_a_custom_field_named_after_a_method_with_arguments_does_not_break_the_report() {
+		$this->assertSame( array( '' ), $this->custom_values( '_attribute' ) );
+	}
+
+	public function test_internal_fields_are_read_as_stored() {
+		$values = $this->custom_values(
+			'_stock, _manage_stock, _virtual, _sale_price_dates_from, total_sales, _sold_individually',
+			array(
+				'date_on_sale_from' => '2026-01-02',
+				'virtual'           => true,
+			)
+		);
+		$this->assertSame( array( '3', 'yes', 'yes', '2026-01-02', '0', 'no' ), array_map( 'strval', $values ) );
+	}
+
+	public function test_the_report_is_not_cut_short_by_the_time_limit() {
+		$limit = ini_get( 'max_execution_time' );
+		$this->on_teardown( fn() => set_time_limit( (int) $limit ) );
+		set_time_limit( 300 );
+		$this->rows();
+		$this->assertSame( '0', ini_get( 'max_execution_time' ) );
+	}
+
 	public function test_meta_exclusion_applies_to_variations() {
 		$ids = $this->variable( 'shirt', array( 'S' => 1, 'M' => 5 ) );
 		foreach ( array( 'all', 'managed' ) as $products ) {

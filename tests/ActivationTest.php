@@ -25,6 +25,20 @@ class ActivationTest extends NakedCat_Tests_TestCase {
 		wse_activation_redirect(); // The second time nothing happens.
 	}
 
+	public function test_no_redirect_for_who_cannot_see_the_export_page() {
+		$user = $this->make_user( 'subscriber' );
+		$this->as_user( $user );
+		set_transient( 'wse_activation_redirect_' . get_current_user_id(), true, 30 );
+		$this->add_test_filter(
+			'wp_redirect',
+			function ( $url ) {
+				throw new RuntimeException( $url ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
+			}
+		);
+		wse_activation_redirect();
+		$this->assertFalse( get_transient( 'wse_activation_redirect_' . get_current_user_id() ) );
+	}
+
 	public function test_plugins_screen_links_to_the_export_page() {
 		$this->as_user( $this->make_user( 'administrator' ) );
 		$links = apply_filters( 'plugin_action_links_' . plugin_basename( WSE_FILE ), array() );

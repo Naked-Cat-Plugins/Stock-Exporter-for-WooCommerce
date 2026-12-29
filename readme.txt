@@ -4,7 +4,7 @@ Tags: woocommerce, stock, inventory, csv, export
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0
+Stable tag: 2.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -67,6 +67,8 @@ Published products and their published variations. You can limit the report to p
 
 The stock quantity on products and variations with stock management. On the others, it shows the stock status: “In stock”, “Out of stock”, or “On backorder”.
 
+Variations that share the stock of their product each show the full quantity, so adding up the column counts that stock more than once.
+
 = How are the prices with and without tax calculated? =
 
 The “Price incl. tax” and “Price excl. tax” columns are available when taxes are enabled in WooCommerce. They are calculated from the current price by WooCommerce itself, according to how you enter prices (with or without tax), the product tax status and tax class, and the tax rates for your shop’s address. Customers in other locations may pay a different amount.
@@ -102,6 +104,14 @@ If you reach us by email or any other direct contact method, we’ll assume you 
 You can report any security bugs found in the source code of this plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fbb45-4a66-4df1-8050-2763501c99a7). The Patchstack team will assist you with verification, CVE assignment and take care of notifying the developers of this plugin.
 
 == Changelog ==
+
+= 2.1 - 2026-12-29 =
+* [FIX] Product names are now sorted ignoring case and accents, with numbers in their natural order
+* [FIX] Custom field columns now show WooCommerce fields such as stock, image, sale dates, or total sales, with “yes” or “no” on on/off fields
+* [FIX] Typing the name of an internal WooCommerce function as a custom field no longer stops the report
+* [FIX] The server time limit is now extended while the report is created, for very large catalogs
+* [FIX] The export page is now only opened after activation for users who can see it
+* [DEV] Tested up to WordPress 7.3-alpha-66092 and WooCommerce 11.4.1
 
 = 2.0 - 2026-12-29 =
 

@@ -23,7 +23,7 @@ class WC_Stock_Reporter {
 	 *
 	 * @var string
 	 */
-	public $version = '2.0';
+	public $version = '2.1';
 
 	/**
 	 * Separator between values that share a cell.
@@ -253,6 +253,8 @@ class WC_Stock_Reporter {
 		}
 
 		$header = apply_filters( 'wse_output_header', $header ); // Before the lines, as in 1.5.
+
+		wc_set_time_limit( 0 ); // Very large catalogues can take longer than the server allows by default.
 
 		$product_ids = wc_get_products(
 			array(
@@ -505,10 +507,7 @@ class WC_Stock_Reporter {
 			case 'custom_fields':
 				$values = array();
 				foreach ( $custom as $key ) {
-					// WooCommerce's own keys have getters, and reading them as meta logs a warning per line.
-					$getter   = '_' === substr( $key, 0, 1 ) ? 'get' . $key : '';
-					$value    = $getter && is_callable( array( $item, $getter ) ) ? $item->$getter() : $item->get_meta( $key );
-					$values[] = is_scalar( $value ) ? $value : wp_json_encode( $value );
+					$values[] = $this->get_custom_value( $item, $key );
 				}
 				return $values;
 			case 'stock':
@@ -524,6 +523,45 @@ class WC_Stock_Reporter {
 	}
 
 	/**
+	 * The value of one custom field.
+	 *
+	 * @param WC_Product $item Product or variation.
+	 * @param string     $key  Meta key.
+	 * @return string|int|float
+	 */
+	private function get_custom_value( $item, $key ) {
+		// WooCommerce's own keys are read with its getters, as reading them as meta returns nothing and logs a notice.
+		$getters = array(
+			'_crosssell_ids'         => 'get_cross_sell_ids',
+			'_product_attributes'    => 'get_attributes',
+			'_product_image_gallery' => 'get_gallery_image_ids',
+			'_sale_price_dates_from' => 'get_date_on_sale_from',
+			'_sale_price_dates_to'   => 'get_date_on_sale_to',
+			'_stock'                 => 'get_stock_quantity',
+			'_thumbnail_id'          => 'get_image_id',
+			'_wc_average_rating'     => 'get_average_rating',
+			'_wc_rating_count'       => 'get_rating_counts',
+			'_wc_review_count'       => 'get_review_count',
+			'total_sales'            => 'get_total_sales',
+		);
+		$getter  = isset( $getters[ $key ] ) ? $getters[ $key ] : ( '_' === substr( $key, 0, 1 ) ? 'get' . $key : '' );
+		// Only getters that need no arguments.
+		$usable = $getter && is_callable( array( $item, $getter ) )
+			&& 0 === ( new ReflectionMethod( $item, $getter ) )->getNumberOfRequiredParameters();
+		$value  = $usable ? $item->$getter() : $item->get_meta( $key );
+		if ( is_bool( $value ) ) {
+			return $value ? 'yes' : 'no';
+		}
+		if ( $value instanceof WC_DateTime ) {
+			return $value->date( 'Y-m-d' );
+		}
+		if ( null === $value ) {
+			return '';
+		}
+		return is_scalar( $value ) ? $value : wp_json_encode( $value );
+	}
+
+	/**
 	 * Sort by the chosen column, then by product.
 	 *
 	 * @param array    $rows    Rows.
@@ -534,17 +572,31 @@ class WC_Stock_Reporter {
 		$product = array_search( 'product', $columns, true );
 		$chosen  = array_search( apply_filters( 'wse_sort_field', 'product' ), $columns, true );
 		$chosen  = false === $chosen ? $product : $chosen;
-		usort(
+		// The comparison keys are built once per line, not on every comparison.
+		$keys = array();
+		foreach ( $rows as $index => $row ) {
+			$row            = array_values( $row );
+			$keys[ $index ] = array();
+			foreach ( array( $chosen, $product ) as $column ) {
+				$value            = isset( $row[ $column ] ) && is_scalar( $row[ $column ] ) ? $row[ $column ] : '';
+				$keys[ $index ][] = is_numeric( $value ) ? $value : $this->fold( $value );
+			}
+		}
+		uksort(
 			$rows,
-			function ( $a, $b ) use ( $chosen, $product ) {
-				$a = array_values( $a );
-				$b = array_values( $b );
-				$x = isset( $a[ $chosen ] ) ? $a[ $chosen ] : '';
-				$y = isset( $b[ $chosen ] ) ? $b[ $chosen ] : '';
-				$r = $x <=> $y;
-				return $r ? $r : ( ( isset( $a[ $product ] ) ? $a[ $product ] : '' ) <=> ( isset( $b[ $product ] ) ? $b[ $product ] : '' ) );
+			function ( $a, $b ) use ( $keys ) {
+				foreach ( array( 0, 1 ) as $i ) {
+					$x = $keys[ $a ][ $i ];
+					$y = $keys[ $b ][ $i ];
+					$r = is_numeric( $x ) && is_numeric( $y ) ? $x <=> $y : strnatcmp( (string) $x, (string) $y );
+					if ( $r ) {
+						return $r;
+					}
+				}
+				return $a <=> $b;
 			}
 		);
+		$rows = array_values( $rows );
 		return $rows;
 	}
 
