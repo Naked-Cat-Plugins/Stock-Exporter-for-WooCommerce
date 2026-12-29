@@ -69,9 +69,11 @@ function wse_requirements_notice() {
 
 /**
  * Remember to redirect to the plugin page, only when this plugin alone is activated in wp-admin.
+ *
+ * @param bool $network_wide Whether it was activated for the whole network.
  */
-function wse_activation() {
-	if ( ( defined( 'WP_CLI' ) && WP_CLI ) || ! is_admin() || isset( $_REQUEST['checked'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+function wse_activation( $network_wide = false ) {
+	if ( $network_wide || ( defined( 'WP_CLI' ) && WP_CLI ) || ! is_admin() || isset( $_REQUEST['checked'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		return;
 	}
 	set_transient( 'wse_activation_redirect_' . get_current_user_id(), true, 30 );
