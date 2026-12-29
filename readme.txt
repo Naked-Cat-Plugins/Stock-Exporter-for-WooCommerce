@@ -1,9 +1,9 @@
 === Stock Exporter for WooCommerce ===
 Contributors: nakedcatplugins, webdados
 Tags: woocommerce, ecommerce, e-commerce, stock, webdados
-Requires at least: 5.8
-Tested up to: 6.8
-Requires PHP: 7.2
+Requires at least: 6.5
+Tested up to: 7.2
+Requires PHP: 7.4
 Stable tag: 1.5
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -19,18 +19,21 @@ The file is UTF-16, comma-separated and the values are enclosed in double quotes
 
 * Generates a simple CSV file report with the current WooCommerce products stock;
 * It’s also possible to see the report as a HTML table directly on the plugin’s admin page;
+* Exclude products from the report by stock (=, !=, >= or <= a value) or by a meta key and value;
+* Developer filters: `wse_output_header` and `wse_output_line` to change the report columns and lines, `wse_include_base_product` to also list the parent of each variation, and `wse_sort_field` to change the sort order;
 * WPML compatible;
 
 = Other (premium) plugins =
 
 Already know our other WooCommerce (premium) plugins?
 
-* [Advanced Coupon Restrictions for WooCommerce](https://nakedcatplugins.com/product/advanced-coupon-restrictions-for-woocommerce/) - Create coupons for any Product Taxonomy, User details, and Order destination.
-* [Simple Checkout Fields Manager for WooCommerce](https://nakedcatplugins.com/product/simple-custom-fields-for-woocommerce-blocks-checkout/) - Add custom fields and manage (remove, make required or optional) core fields on the new WooCommerce Block-based Checkout
+* [EU Guarantee Notice and GARAN Label for WordPress and WooCommerce](https://nakedcatplugins.com/product/eu-guarantee-notice-and-garan-label-for-wordpress-and-woocommerce/) - Show the mandatory EU guarantee notice and the EU GARAN label with the official European Commission artwork, and let Proof of Notice check every day that the notice is still on your site
+* [Advanced Coupon Restrictions for WooCommerce](https://nakedcatplugins.com/product/advanced-coupon-restrictions-for-woocommerce/) - Create coupons for any Product Taxonomy, User details, Subscription order type, and Order destination.
+* [Simple Checkout Fields Manager for WooCommerce](https://nakedcatplugins.com/product/simple-custom-fields-for-woocommerce-blocks-checkout/) - Add custom fields and manage (rename, reorder, remove, make required or optional) core fields on the WooCommerce block-based and classic checkouts
 * [Simple WooCommerce Order Approval](https://nakedcatplugins.com/product/simple-woocommerce-order-approval/) - The hassle-free solution for WooCommerce order approval before payment
 * [Shop as Client for WooCommerce](https://nakedcatplugins.com/product/shop-as-client-for-woocommerce-pro-add-on/) - Quickly create orders on behalf of your customers
 * [Taxonomy/Term and Role based Discounts for WooCommerce](https://nakedcatplugins.com/product/taxonomy-term-and-role-based-discounts-for-woocommerce-pro-add-on/) - Easily create bulk discount rules for products based on any taxonomy terms (built-in or custom)
-* [DPD / SEUR / Geopost Pickup and Lockers network for WooCommerce](https://nakedcatplugins.com/product/dpd-seur-geopost-pickup-and-lockers-network-for-woocommerce/) - Deliver your WooCommerce orders on the DPD and SEUR Pickup network of Parcelshops and Lockers in 21 European countries
+* [DPD / Geopost Pickup and Lockers network for WooCommerce](https://nakedcatplugins.com/product/dpd-seur-geopost-pickup-and-lockers-network-for-woocommerce/) - Deliver your WooCommerce orders on the DPD, Chronopost, BRT, SEUR and PostNord Pickup network of Parcelshops and Lockers in 25 European countries
 * [Auto Cancel WooCommerce On-hold Orders](https://nakedcatplugins.com/product/auto-cancel-woocommerce-on-hold-orders/) - Automatically cancel WooCommerce “On-hold” orders after a determined period of time.
 
 == Installation ==
@@ -48,13 +51,13 @@ You can also add any HTML using the `wse_screen_new_header` and `wse_screen_new_
 
 = Can this plugin also...? =
 
-Nop! WooCoomerce Stock Report on a CSV file or HTML table. That’s it.
+Nope! A WooCommerce stock report as a CSV file or HTML table. That’s it.
 
-= Is this plugin compatible with the new WooCommerce High-Performance Order Storage? =
+= Is this plugin compatible with WooCommerce High-Performance Order Storage? =
 
 Yes.
 
-= Is this plugin compatible with the new WooCommerce block-based Cart and Checkout? =
+= Is this plugin compatible with the WooCommerce block-based Cart and Checkout? =
 
 Yes.
 
@@ -68,15 +71,31 @@ This is a free plugin. It’s our way of giving back to the wonderful WordPress 
 
 There’s a support tab on the top of this page, where you can ask the community for help. We’ll try to keep an eye on the forums but we cannot promise to answer support tickets.
 
-If you reach us by email or any other direct contact means, we’ll assume you need, premium, and of course, paid-for support.
+If you reach us by email or any other direct contact method, we’ll assume you need premium, paid-for support.
 
 = Where do I report security vulnerabilities found in this plugin? =  
  
-You can report any security bugs found in the source code of this plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/stock-exporter-for-woocommerce). The Patchstack team will assist you with verification, CVE assignment and take care of notifying the developers of this plugin.
+You can report any security bugs found in the source code of this plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fbb45-4a66-4df1-8050-2763501c99a7). The Patchstack team will assist you with verification, CVE assignment and take care of notifying the developers of this plugin.
 
 == Changelog ==
 
-= 1.5 - 2024-05-19 =
+= TBA =
+* [TWEAK] The plugin page is now opened after activation
+* [TWEAK] A notice is now shown when WooCommerce is older than the plugin needs
+* [FIX] The report is now created on shops with large catalogs
+* [FIX] Out-of-stock variations, and variations without a price, are now listed
+* [FIX] Values with quotes now stay in their own column of the CSV file
+* [FIX] “Exclude by meta key” is now also applied to variations
+* [FIX] Only variations of published products are now listed
+* [FIX] Product data is now escaped in the CSV file and the on-screen table, and the export form is now validated
+* [FIX] Product names are now shown in plain text in the CSV file
+* [FIX] Sorting and custom field columns, including WooCommerce fields such as SKU or weight, now work without errors and warnings
+* [DEV] HTML added to the on-screen table by your own code is now limited to what is allowed in posts
+* [DEV] Requires PHP 7.4, WordPress 6.5, and WooCommerce 8.0
+* [DEV] Tested up to WordPress 7.3-alpha-66092 and WooCommerce 11.4.1
+
+= 1.5 - 2025-05-19 =
+* [NEW] We are now called Naked Cat Plugins 😻
 * [DEV] Deprecated: Creation of dynamic property in PHP 8.3
 * [DEV] Requires PHP 7.2, WordPress 5.8, and WooCommerce 7.1
 * [DEV] Tested with WordPress 6.8, and WooCommerce 9.8.1
