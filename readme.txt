@@ -106,21 +106,13 @@ You can report any security bugs found in the source code of this plugin through
 == Changelog ==
 
 = 2.1 - 2026-12-29 =
-* [FIX] Product names are now sorted ignoring case and accents, with numbers in their natural order
-* [FIX] Custom field columns now show WooCommerce fields such as stock, image, sale dates, or total sales, with “yes” or “no” on on/off fields
-* [FIX] Typing the name of an internal WooCommerce function as a custom field no longer stops the report
-* [FIX] The server time limit is now extended while the report is created, for very large catalogs
-* [FIX] The export page is now only opened after activation for users who can see it
-* [DEV] Tested up to WordPress 7.3-alpha-66092 and WooCommerce 11.4.1
-
-= 2.0 - 2026-12-29 =
 
 Most of the plugin was rewritten: more reliable reports, large catalogs supported, and new columns. Please check any spreadsheet or process that reads the file, as the report can list different lines than before.
 
 * [NEW] Optional columns with the price including and excluding tax, calculated by WooCommerce for the shop’s address, on shops with taxes enabled
 * [NEW] Products without stock management now show “In stock”, “Out of stock”, or “On backorder” in the Stock column, instead of “not managed”
 * [TWEAK] A new “Export stock” link on the Plugins screen, and a link to our other plugins on the export page
-* [TWEAK] The plugin page is now opened after activation
+* [TWEAK] The plugin page is now opened after activation, for users who can see it
 * [TWEAK] A notice is now shown when WooCommerce is older than the plugin needs
 * [FIX] The report is now created on shops with large catalogs
 * [FIX] Out-of-stock variations, and variations without a price, are now listed
@@ -128,11 +120,15 @@ Most of the plugin was rewritten: more reliable reports, large catalogs supporte
 * [FIX] “Exclude by meta key” is now also applied to variations
 * [FIX] Only variations of published products are now listed
 * [FIX] Product data is now escaped in the CSV file and the on-screen table, and the export form is now validated
-* [FIX] Product names are now shown in plain text in the CSV file
-* [FIX] Sorting and custom field columns, including WooCommerce fields such as SKU or weight, now work without errors and warnings
+* [FIX] Product names are now shown in plain text in the CSV file, and sorted ignoring case and accents, with numbers in their natural order
+* [FIX] Sorting and custom field columns, including WooCommerce fields such as stock, image, sale dates, or total sales, now work without errors and warnings
 * [DEV] HTML added to the on-screen table by your own code is now limited to what is allowed in posts
 * [DEV] Requires PHP 7.4, WordPress 6.7, and WooCommerce 9.9
 * [DEV] Tested up to WordPress 7.3-alpha-66092 and WooCommerce 11.4.1
+
+= 2.0 - 2026-12-29 =
+
+* Replaced by 2.1
 
 = 1.5 - 2025-05-19 =
 * [NEW] We are now called Naked Cat Plugins 😻
